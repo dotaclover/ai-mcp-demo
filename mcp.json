@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "description": "网页抓取工具，获取任意 URL 内容并转为 Markdown",
+      "disabled": true
+    },
+    "ddg-search": {
+      "command": "uvx",
+      "args": ["duckduckgo-mcp-server"],
+      "description": "DuckDuckGo 搜索，免费无需 API Key",
+      "disabled": true
+    },
+    "ai-media": {
+      "url": "http://localhost:9090/mcp",
+      "apiKey": "fangxuisbugking",
+      "description": "AI 图片/视频生成（远程 MCP Server）",
+      "disabled": true
+    }
+  }
+}
