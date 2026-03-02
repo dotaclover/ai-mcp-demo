@@ -41,7 +41,7 @@ func main() {
 		displayAddr = "localhost:" + port
 	}
 	
-	log.Printf("AI 创意助手启动在 http://%s", displayAddr)
+	log.Printf("AI 智能体和 MCP 示例启动在 http://%s", displayAddr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatalf("启动失败: %v", err)
 	}

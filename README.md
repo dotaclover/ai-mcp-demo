@@ -1,6 +1,6 @@
-# AI MCP Demo
+# AI 智能体与 MCP 示例
 
-一个用 Go 从零实现的 AI Agent，帮助你理解 Agent + MCP 的核心原理。
+一个用 Go 从零实现的 AI Agent 和 MCP 协议示例，帮助你理解 Agent + MCP 的核心原理。
 
 零依赖、单二进制、代码量极小——适合作为学习 AI Agent 和 MCP 协议的起点。
 
