@@ -4,6 +4,20 @@
 
 零依赖、单二进制、代码量极小——适合作为学习 AI Agent 和 MCP 协议的起点。
 
+## 项目概述
+
+这是一个完整的 AI 智能体系统，展示了如何构建支持多轮对话、工具调用和 MCP 协议扩展的 AI Agent。项目采用 Go 语言实现后端核心，包含 Agent 编排引擎、MCP 客户端（支持 stdio/HTTP 双模式）、工具注册管理等模块，前端使用原生 HTML/CSS/JS 实现现代化界面。
+
+**技术栈**：Go, JavaScript, HTML/CSS, MCP 协议, OpenAI 兼容 API
+
+**核心特性**：
+- ✅ 完整的 AI Agent 编排循环（LLM → Tool → LLM）
+- ✅ MCP 协议完整实现（stdio + HTTP 双模式）
+- ✅ 动态工具扩展系统
+- ✅ 实时流式响应（SSE）
+- ✅ 零依赖、单二进制部署
+- ✅ 现代化前端界面
+
 ## 它能做什么
 
 - **多轮对话** — 基于任意 OpenAI 兼容 LLM（豆包、DeepSeek、GPT、Kimi……）
@@ -375,6 +389,40 @@ Go 编译后是单一二进制文件，前端通过 `go:embed` 打包在内：
 go build -o ai-mcp-demo
 PORT=58712 ./ai-mcp-demo
 ```
+
+## 二次开发建议
+
+### 1. 扩展内置工具
+- 在 `api/tools.go` 中添加新的工具函数
+- 实现 `Tool` 接口：`Name()`, `Description()`, `InputSchema()`, `Execute()`
+- 在 `api/handler.go` 的 `initTools()` 中注册新工具
+
+### 2. 集成更多 MCP Server
+- 查找社区 MCP Server：https://github.com/modelcontextprotocol/servers
+- 在 `mcp.json` 中添加配置，支持 stdio 或 HTTP 模式
+- 常用 Server：文件系统操作、数据库查询、API 调用等
+
+### 3. 增强 Agent 能力
+- 修改 `agent/config.go` 中的 System Prompt 优化 Agent 行为
+- 在 `agent/agent.go` 中调整工具调用循环逻辑
+- 添加工具调用结果的后处理逻辑
+
+### 4. 前端功能扩展
+- 在 `web/js/app.js` 中添加新的 UI 功能
+- 扩展 `web/css/style.css` 美化界面
+- 添加工具调用可视化、对话历史管理等
+
+### 5. 生产环境优化
+- 添加 Prometheus 监控指标
+- 实现工具调用限流和熔断
+- 添加对话持久化到数据库
+- 实现多租户支持
+
+### 6. 学习路径建议
+1. 先运行现有项目，理解 Agent 工作流程
+2. 阅读 `agent/mcp_client.go` 学习 MCP 协议实现
+3. 参考 `mcp-server/` 实现自定义 MCP Server
+4. 扩展工具系统，添加业务相关功能
 
 ## 许可证
 
